@@ -1,0 +1,149 @@
+# web-intro-lab-6.4
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor 4: Trang Liên Hệ</title>
+  <style>
+    /* TODO: Thêm CSS nội bộ để định dạng form nhập liệu cân đối, dễ thao tác */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background-color: #f8fafc;
+      color: #334155;
+      margin: 0;
+      padding: 0;
+    }
+    
+    /* Menu điều hướng đồng bộ hệ thống trang web tĩnh */
+    nav {
+      background-color: #2563eb;
+      display: flex;
+      justify-content: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 14px 20px;
+      font-weight: 600;
+    }
+    nav a:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Khung bọc khu vực liên hệ */
+    .contact-container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+      color: #0f172a;
+      margin-top: 0;
+      font-size: 1.8rem;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 10px;
+    }
+
+    /* Định dạng nhóm phần tử trong biểu mẫu */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    /* Thẻ nhãn chỉ dẫn text nhập liệu */
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+
+    /* Định dạng chung cho các ô input và textarea */
+    .form-control {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+      box-sizing: border-box; /* Giúp padding không làm tràn chiều rộng ô nhập */
+      transition: border-color 0.2s;
+    }
+
+    /* Hiệu ứng đổi màu viền khi người dùng click chọn ô nhập */
+    .form-control:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Nút gửi form (Button) */
+    .btn-submit {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Trang Chủ</a>
+    <a href="gioi-thieu.html">Giới Thiệu</a>
+    <a href="lien-he.html">Liên Hệ</a>
+  </nav>
+
+  <main class="contact-container">
+    <h1>Liên hệ với chúng tôi</h1>
+    <p>Nếu bạn có bất kỳ câu hỏi, đóng góp ý kiến hoặc yêu cầu hợp tác nào, xin vui lòng điền thông tin vào biểu mẫu dưới đây. Hệ thống sẽ phản hồi bạn trong thời gian sớm nhất.</p>
+
+    <form id="contactForm" action="#" method="POST">
+      
+      <div class="form-group">
+        <label for="fullName">Họ và tên:</label>
+        <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Nguyễn Văn A" required>
+      </div>
+
+      <div class="form-group">
+        <label for="userEmail">Địa chỉ Email:</label>
+        <input type="email" id="userEmail" name="userEmail" class="form-control" placeholder="name@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="userMessage">Nội dung lời nhắn:</label>
+        <textarea id="userMessage" name="userMessage" rows="5" class="form-control" placeholder="Nhập nội dung bạn cần liên hệ tại đây..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Gửi thông tin liên hệ</button>
+
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Ngăn chặn trang bị tải lại mặc định
+      
+      // Giả lập xử lý thông báo gửi thành công dữ liệu
+      alert('Cảm ơn bạn đã gửi liên hệ! Chúng tôi đã ghi nhận dữ liệu.');
+      form.reset(); // Xóa sạch dữ liệu vừa nhập trên form
+    });
+  </script>
+
+</body>
+</html>
